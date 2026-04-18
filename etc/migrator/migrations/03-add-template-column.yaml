@@ -1,0 +1,15 @@
+databaseChangeLog:
+- changeSet:
+    id: 1
+    author: Aleksandr Balykin
+    changes:
+      addColumn:
+        columns:
+        - column:
+            name: template
+            type: JSONB
+        tableName: document_type
+    rollback:
+      - dropColumn:
+        columnName: template
+        tableName: document_type

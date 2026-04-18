@@ -1,0 +1,15 @@
+version: "3.4"
+
+services:
+  document-type:
+    image: "document-type-dev"
+    container_name: deps-document-type
+
+  migrator:
+    image: "document-type-migrator"
+    container_name: deps-document-type-migrator
+
+  document-type-consumer:
+    image: "document-type-dev"
+    container_name: deps-document-type-consumer
+    command: python -m deps_document_type dispatch

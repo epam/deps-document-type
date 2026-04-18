@@ -1,0 +1,17 @@
+databaseChangeLog:
+- changeSet:
+    id: 1
+    author: Siarhei Shveadko
+    changes:
+      addColumn:
+        columns:
+        - column:
+            constraints:
+              nullable: true
+            name: azure_cloud_extractor
+            type: JSONB
+        tableName: document_type
+    rollback:
+      - dropColumn:
+        columnName: azure_cloud_extractor
+        tableName: document_type

@@ -1,0 +1,17 @@
+databaseChangeLog:
+- changeSet:
+    id: 1
+    author: Illia Makarov
+    changes:
+      addColumn:
+        columns:
+        - column:
+            constraints:
+              nullable: true
+            name: non_extractor
+            type: JSONB
+        tableName: document_type
+    rollback:
+      - dropColumn:
+        columnName: non_extractor
+        tableName: document_type

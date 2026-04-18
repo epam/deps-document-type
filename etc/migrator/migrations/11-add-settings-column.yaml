@@ -1,0 +1,27 @@
+databaseChangeLog:
+- changeSet:
+    id: 1
+    author: Siarhei Shveadko
+    changes:
+      addColumn:
+        columns:
+        - column:
+            constraints:
+              nullable: true
+            name: settings
+            type: JSONB
+        tableName: document_type
+    rollback:
+      - dropColumn:
+          tableName: document_type
+          columnName: settings
+
+- changeSet:
+    id: 2
+    author: Siarhei Shveadko
+    changes:
+      - sql:
+          sql: "UPDATE document_type SET settings = '{\"need_review\": null}'::jsonb WHERE settings IS NULL;"
+    rollback:
+      - sql:
+          sql: "UPDATE document_type SET settings = NULL;"

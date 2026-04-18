@@ -1,0 +1,41 @@
+document_type:
+  image:
+    path: "/deps-presale-x01/deps-document-type"
+    pullPolicy: Always
+  resources: {}
+
+document_type_consumer:
+  image:
+    path: "/deps-presale-x01/deps-document-type"
+    pullPolicy: Always
+  resources: {}
+
+migrator:
+  image:
+    path: "/deps-presale-x01/deps-document-type-migrator"
+    pullPolicy: Always
+
+document_type_settings:
+  ENV: presale
+  FILE_STORAGE_URL: 'http://file-storage-nginx:8000/api/storage/v1/file'
+  FILE_STORAGE_EXTERNAL_URL: 'https://presale-host/api/storage/v1/file'
+
+  DATABASE_DB: document-type-presale
+  DATABASE_REQUIRE_SECURE_TRANSPORT: false
+
+  LOG_LEVEL: "INFO"
+
+migration_settings:
+  DATABASE_DB: document-type-presale
+  DATABASE_REQUIRE_SECURE_TRANSPORT: false
+
+helm:
+  enabled: false
+
+csi:
+  vault_namespace: 'k8s-presale'
+  roleName: 'k8s-presale'
+  vaultKubernetesMountPath: 'kubernetes-presale'
+
+service_account:
+  serviceAccountName: 'deps-presale'

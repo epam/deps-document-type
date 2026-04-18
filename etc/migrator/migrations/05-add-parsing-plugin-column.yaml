@@ -1,0 +1,15 @@
+databaseChangeLog:
+- changeSet:
+    id: 1
+    author: Siarhei Shveadko
+    changes:
+      addColumn:
+        columns:
+        - column:
+            name: parsing_plugin
+            type: JSONB
+        tableName: document_type
+    rollback:
+      - dropColumn:
+        columnName: parsing_plugin
+        tableName: document_type

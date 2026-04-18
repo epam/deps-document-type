@@ -1,0 +1,44 @@
+document_type:
+  image:
+    path: "/deps-platform/deps-document-type"
+  resources: {}
+#    limits:
+#      cpu:
+#      memory:
+#    requests:
+#      cpu:
+#      memory:
+
+document_type_consumer:
+  image:
+    path: "/deps-platform/deps-document-type"
+  resources: {}
+
+migrator:
+  image:
+    path: "/deps-platform/deps-document-type-migrator"
+
+document_type_settings:
+  ENV: ds
+  FILE_STORAGE_URL: 'http://file-storage-nginx:8000/api/storage/v1/file'
+  FILE_STORAGE_EXTERNAL_URL: 'https://ds-host/api/storage/v1/file'
+
+  DATABASE_DB: document-type-ds
+  DATABASE_REQUIRE_SECURE_TRANSPORT: false
+
+  LOG_LEVEL: "INFO"
+
+migration_settings:
+  DATABASE_DB: document-type-ds
+  DATABASE_REQUIRE_SECURE_TRANSPORT: false
+
+helm:
+  enabled: false
+
+csi:
+  vault_namespace: 'k8s-ds'
+  roleName: 'k8s-ds'
+  vaultKubernetesMountPath: 'kubernetes-ds'
+
+service_account:
+  serviceAccountName: 'deps-ds'

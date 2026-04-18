@@ -1,0 +1,32 @@
+databaseChangeLog:
+- changeSet:
+    id: 1
+    author: Valentin Vorobyev
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              primaryKey: true
+              primaryKeyName: document_type_id
+            name: id
+            type: VARCHAR
+        - column:
+            constraints:
+              nullable: false
+            name: name
+            type: VARCHAR
+        - column:
+            constraints:
+              nullable: false
+            name: tenant
+            type: VARCHAR
+        - column:
+            constraints:
+              nullable: true
+            name: unifier_plugin
+            type: JSONB
+        tableName: document_type
+    - addUniqueConstraint:
+        columnNames: name, tenant
+        tableName: document_type

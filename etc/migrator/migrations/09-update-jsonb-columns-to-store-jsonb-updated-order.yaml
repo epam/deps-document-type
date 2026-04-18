@@ -1,0 +1,12 @@
+databaseChangeLog:
+- changeSet:
+      id: 1
+      author: Alina Izvozchikova
+      changes:
+        - sql:
+            sql: "UPDATE document_type SET unifier_plugin=(unifier_plugin#>>'{}')::jsonb,
+                                           extraction_plugin=(extraction_plugin#>>'{}')::jsonb,
+                                           parsing_plugin=(parsing_plugin#>>'{}')::jsonb,
+                                           template=(template#>>'{}')::jsonb,
+                                           prototype=(prototype#>>'{}')::jsonb,
+                                           non_extractor=(non_extractor#>>'{}')::jsonb;"

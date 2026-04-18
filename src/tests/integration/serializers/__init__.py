@@ -1,0 +1,1 @@
+from deps_document_type.shared.serializers import SerializedDocumentType

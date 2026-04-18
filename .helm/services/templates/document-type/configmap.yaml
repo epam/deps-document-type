@@ -1,0 +1,61 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: document-type-configmap
+  labels:
+    {{- include "deps-document-type.labels" . | nindent 4 }}
+data:
+    ENV: {{ .Values.document_type_settings.ENV }}
+    DATABASE_PORT: '{{ .Values.document_type_settings.DATABASE_PORT }}'
+    DATABASE_DIALECT: {{ .Values.document_type_settings.DATABASE_DIALECT }}
+    DATABASE_DRIVER: {{ .Values.document_type_settings.DATABASE_DRIVER }}
+    DATABASE_REQUIRE_SECURE_TRANSPORT: '{{ .Values.document_type_settings.DATABASE_REQUIRE_SECURE_TRANSPORT }}'
+    {{ if .Values.document_type_settings.DATABASE_REQUIRE_SECURE_TRANSPORT }}
+    DATABASE_SSLKEY: {{ .Values.document_type_settings.DATABASE_SSLKEY_PATH }}
+    DATABASE_SSLCERT: {{ .Values.document_type_settings.DATABASE_SSLCERT_PATH }}
+    DATABASE_SSLROOTCERT: {{ .Values.document_type_settings.DATABASE_SSLROOTCERT_PATH }}
+    {{ end }}
+
+    DOCUMENT_SERVICE_API_URL: '{{ .Values.document_type_settings.DOCUMENT_SERVICE_API_URL }}'
+    PRIORITY_MEDIUM_BOUNDARY: '{{ .Values.document_type_settings.PRIORITY_MEDIUM_BOUNDARY }}'
+    PRIORITY_HIGH_BOUNDARY: '{{ .Values.document_type_settings.PRIORITY_HIGH_BOUNDARY }}'
+
+    AUTH_ENABLED: '{{ .Values.document_type_settings.AUTH_ENABLED }}'
+    AUTH_VERIFY_SSL: '{{ .Values.document_type_settings.AUTH_VERIFY_SSL }}'
+
+    ADMINS_GROUP: '{{ .Values.document_type_settings.ADMINS_GROUP }}'
+
+    FILE_STORAGE_URL: '{{ .Values.document_type_settings.FILE_STORAGE_URL }}'
+    FILE_STORAGE_EXTERNAL_URL: '{{ .Values.document_type_settings.FILE_STORAGE_EXTERNAL_URL }}'
+    DOCUMENT_URL: '{{ .Values.document_type_settings.DOCUMENT_URL }}'
+    EXTRACTION_URL: '{{ .Values.document_type_settings.EXTRACTION_URL }}'
+
+    LOG_LEVEL: '{{ .Values.document_type_settings.LOG_LEVEL }}'
+    DOCUMENTATION_ENABLED: '{{ .Values.document_type_settings.DOCUMENTATION_ENABLED }}'
+    KAFKA_GROUP_ID: '{{ .Values.document_type_settings.KAFKA_GROUP_ID }}'
+    CACHE_ENABLED: '{{ .Values.document_type_settings.CACHE_ENABLED }}'
+    CACHE_TTL: '{{ .Values.document_type_settings.CACHE_TTL }}'
+    CACHE_MAXSIZE: '{{ .Values.document_type_settings.CACHE_MAXSIZE }}'
+    {{ if .Values.document_type_settings.RABBITMQ_TLS_ENABLED }}
+    RABBITMQ_TLS_HOST: '{{ .Values.document_type_settings.RABBITMQ_TLS_HOST }}'
+    RABBITMQ_TLS_PORT: '{{ .Values.document_type_settings.RABBITMQ_TLS_PORT }}'
+    RABBITMQ_TLS_USER: '{{ .Values.document_type_settings.RABBITMQ_TLS_USER }}'
+    RABBITMQ_TLS_VHOST: '{{ .Values.document_type_settings.RABBITMQ_TLS_VHOST }}'
+    RABBITMQ_TLS_SUBJECT: '{{ .Values.document_type_settings.RABBITMQ_TLS_SUBJECT }}'
+    RABBITMQ_TLS_CA_CERT: '{{ .Values.document_type_settings.RABBITMQ_TLS_CA_CERT }}'
+    RABBITMQ_TLS_CLIENT_CERT: '{{ .Values.document_type_settings.RABBITMQ_TLS_CLIENT_CERT }}'
+    RABBITMQ_TLS_CLIENT_KEY: '{{ .Values.document_type_settings.RABBITMQ_TLS_CLIENT_KEY }}'
+    {{ end }}
+    {{ if .Values.document_type_settings.KAFKA_SECURITY_ENABLED }}
+    KAFKA_SASL_MECHANISM: '{{ .Values.document_type_settings.KAFKA_SASL_MECHANISM }}'
+    KAFKA_SECURITY_PROTOCOL: '{{ .Values.document_type_settings.KAFKA_SECURITY_PROTOCOL }}'
+    {{ end }}
+    {{ if .Values.document_type_settings.message_broker_asb_without_manage_permission }}
+    ASB_SUBSCRIPTION_STRATEGY: '{{ .Values.document_type_settings.ASB_SUBSCRIPTION_STRATEGY }}'
+    {{ end }}
+    ASB_TOPIC_NAME: '{{ .Values.document_type_settings.ASB_TOPIC_NAME }}'
+
+    # Telemetry
+    INSTRUMENTATION_ENABLED: '{{ .Values.document_type_settings.INSTRUMENTATION_ENABLED }}'
+    SERVICE_NAME: '{{ .Values.document_type_settings.SERVICE_NAME }}'
+    EXPORTER_TYPE: '{{ .Values.document_type_settings.EXPORTER_TYPE }}'
